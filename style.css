@@ -1,0 +1,204 @@
+/* 1. Reset default browser spacing */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background-color: #f2f4f8;
+    color: #222222;
+}
+
+h1, h2, h3 {
+    color: navy;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 2. Header and Navigation (Flexbox) */
+.site-header {
+    background-color: navy;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.site-header h1,
+.site-header p {
+    color: white;
+    margin-bottom: 0;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border: 1px solid lightblue;
+}
+
+.main-nav a:hover {
+    background-color: white;
+    color: navy;
+}
+
+/* 3. Main Content + Sidebar Layout (CSS Grid) */
+.page-layout {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+}
+
+.content-section,
+.sidebar {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid gray;
+    margin-bottom: 20px;
+}
+
+/* 4. Course Cards (Flexbox) */
+.card-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card {
+    width: 220px;
+    border: 1px solid gray;
+    padding: 15px;
+    background-color: #fafafa;
+}
+
+.btn {
+    display: inline-block;
+    background-color: royalblue;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    margin-top: 8px;
+}
+
+.btn:hover {
+    background-color: navy;
+}
+
+/* 5. Study Materials, Figure, and Media */
+.resource-list,
+.quick-links ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.diagram-box {
+    border: 1px solid gray;
+    padding: 10px;
+    text-align: center;
+    background-color: #fafafa;
+}
+
+figcaption {
+    font-size: 14px;
+    color: #555555;
+    margin-top: 8px;
+}
+
+.media-item {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid lightgray;
+}
+
+audio {
+    width: 100%;
+}
+
+/* 6. Sidebar Notices */
+.notice {
+    background-color: #eef4ff;
+    border-left: 4px solid royalblue;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* 7. Footer (CSS Grid) */
+.site-footer {
+    background-color: #222222;
+    color: white;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.site-footer h3 {
+    color: lightblue;
+}
+
+/* Spans across both footer columns */
+.footer-bottom {
+    grid-column: span 2;
+    text-align: center;
+    border-top: 1px solid gray;
+    padding-top: 10px;
+}
+
+/* 8. Responsive Design for Tablet and Mobile */
+@media (max-width: 800px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        grid-column: span 1;
+    }
+}

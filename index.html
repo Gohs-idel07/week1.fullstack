@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This meta tag is required for responsive design on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub - Student Learning Platform</title>
+    <!-- Linking our external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <header class="site-header">
+        <div class="logo">
+            <h1>EduHub</h1>
+            <p>Simple Student Learning Resource Platform</p>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#materials">Study Materials</a></li>
+                <li><a href="#multimedia">Multimedia</a></li>
+                <li><a href="#announcements">Announcements</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. MAIN LAYOUT CONTAINER (Uses CSS Grid for Main Content + Sidebar) -->
+    <div class="page-layout">
+
+        <!-- PRIMARY CONTENT AREA -->
+        <main class="main-content">
+
+            <!-- Section 1: Courses (Uses Flexbox for cards) -->
+            <section id="courses" class="content-section">
+                <h2>Available Courses</h2>
+                <p>Select a module below to start learning core computing concepts.</p>
+
+                <div class="card-container">
+                    <article class="card">
+                        <img src="https://placehold.co/300x150/e2e8f0/1e293b?text=HTML+%26+CSS" alt="Illustration representing HTML and CSS coding">
+                        <h3>Web Technologies</h3>
+                        <p>Learn how to build semantic web pages using HTML5 and style them with CSS3.</p>
+                        <a href="#materials" class="btn">View Notes</a>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://placehold.co/300x150/e2e8f0/1e293b?text=Python+Basics" alt="Illustration representing Python programming">
+                        <h3>Intro to Programming</h3>
+                        <p>Understand variables, loops, functions, and problem-solving using Python.</p>
+                        <a href="#materials" class="btn">View Notes</a>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://placehold.co/300x150/e2e8f0/1e293b?text=Database+SQL" alt="Illustration representing relational databases">
+                        <h3>Database Systems</h3>
+                        <p>Explore relational database design, ER diagrams, and basic SQL queries.</p>
+                        <a href="#materials" class="btn">View Notes</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Section 2: Study Materials & Figure -->
+            <section id="materials" class="content-section">
+                <h2>Weekly Study Materials</h2>
+                <p>Download lecture slides and review the recommended reading list:</p>
+
+                <ul class="resource-list">
+                    <li><a href="#">Week 1 Lecture Slides: Semantic HTML5 (PDF)</a></li>
+                    <li><a href="#">Week 1 Workshop Sheet: CSS Flexbox & Grid (PDF)</a></li>
+                    <li><a href="https://developer.mozilla.org" target="_blank">MDN Web Docs Reference Guide (External Link)</a></li>
+                </ul>
+
+                <!-- Semantic Figure and Figcaption -->
+                <figure class="diagram-box">
+                    <img src="https://placehold.co/600x200/cbd5e1/0f172a?text=HTML+Box+Model+Diagram" alt="Diagram showing margin, border, padding, and content in CSS">
+                    <figcaption>Figure 1: The CSS Box Model helps control spacing around elements.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Section 3: Multimedia (Video & Audio) -->
+            <section id="multimedia" class="content-section">
+                <h2>Multimedia Lectures</h2>
+                
+                <div class="media-item">
+                    <h3>Recorded Tutorial: Understanding CSS Grid</h3>
+                    <p>Watch this short video overview before starting your workshop:</p>
+                    <!-- HTML5 Video Element -->
+                    <video controls width="100%">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the HTML5 video tag.
+                    </video>
+                </div>
+
+                <div class="media-item">
+                    <h3>Audio Summary: Study Tips for Exam Week</h3>
+                    <p>Listen to our 2-minute academic podcast:</p>
+                    <!-- HTML5 Audio Element -->
+                    <audio controls>
+                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                        Your browser does not support the HTML5 audio element.
+                    </audio>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 3. SIDEBAR AREA -->
+        <aside id="announcements" class="sidebar">
+            <h2>Notice Board</h2>
+            
+            <article class="notice">
+                <h3>Workshop Submission</h3>
+                <p>Upload your Week 1 project to the college server before Friday at 5:00 PM.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Library Hours</h3>
+                <p>The campus library will remain open until 8:00 PM during workshop weeks.</p>
+            </article>
+
+            <div class="quick-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Student Portal</a></li>
+                    <li><a href="#">Academic Calendar</a></li>
+                    <li><a href="#">IT Helpdesk</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- 4. FOOTER (Uses CSS Grid) -->
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>EduHub Platform</h3>
+            <p>Built for Week 1 Web Development Workshop.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Contact Support</h3>
+            <p>Email: support@eduhub.edu.np</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Student Learning Resource Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
