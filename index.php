@@ -1,72 +1,121 @@
+<?php
+require_once 'functions.php';
+
+
+$featuredCourses = [
+    [
+        "title" => "HTML Basics",
+        "description" => "Learn basic HTML tags.",
+        "image" => "https://placehold.co/250x120?text=HTML",
+        "alt" => "HTML image",
+        "weeks" => 6,
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => formatDuration(6)
+        ]
+    ],
+    [
+        "title" => "PHP Basics",
+        "description" => "Learn basic PHP variables and loops.",
+        "image" => "https://placehold.co/250x120?text=PHP",
+        "alt" => "PHP image",
+        "weeks" => 1,
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => formatDuration(1)
+        ]
+    ],
+    [
+        "title" => "SQL Basics",
+        "description" => "Learn basic database tables.",
+        "image" => "https://placehold.co/250x120?text=SQL",
+        "alt" => "SQL image",
+        "weeks" => 4,
+        "category" => [
+            "Level" => "Intermediate",
+            "Length" => formatDuration(4)
+        ]
+    ]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Study Notes</title>
+    <title>Week 2 Study Page</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="site-header">
+    <header>
         <h1>My Study Notes</h1>
-        <nav class="main-nav">
+        <nav>
             <ul>
-                <li><a href="#notes">Notes</a></li>
-                <li><a href="#media">Media</a></li>
-                <li><a href="#notice">Notice</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#beginner">Beginner</a></li>
+                <li><a href="#summary">Summary</a></li>
             </ul>
         </nav>
     </header>
 
     <div class="page-layout">
         <main>
-            <section id="notes" class="content-section">
-                <h2>Study Notes</h2>
-                <p>Welcome to my simple student resource page.</p>
-
+            <section id="courses">
+                <h2>All Courses</h2>
                 <div class="card-container">
-                    <article class="card">
-                        <h3>HTML Basics</h3>
-                        <p>Tags like headings, paragraphs, and lists.</p>
-                    </article>
-                    <article class="card">
-                        <h3>CSS Basics</h3>
-                        <p>Colors, spacing, Flexbox, and Grid.</p>
-                    </article>
+                    <?php foreach ($featuredCourses as $course) { ?>
+                        <article>
+                            <img src="<?php echo $course["image"]; ?>" alt="<?php echo $course["alt"]; ?>">
+                            <h3><?php echo $course["title"]; ?></h3>
+                            <p><?php echo $course["description"]; ?></p>
+                            <p>Level: <?php echo $course["category"]["Level"]; ?></p>
+                            <p>Length: <?php echo $course["category"]["Length"]; ?></p>
+                        </article>
+                    <?php } ?>
                 </div>
-
-                <figure class="diagram-box">
-                    <img src="https://placehold.co/400x150?text=Study+Guide" alt="Simple study guide banner">
-                    <figcaption>Figure 1: Simple study guide image.</figcaption>
-                </figure>
             </section>
 
-            <section id="media" class="content-section">
-                <h2>Video and Audio</h2>
+            <section id="beginner">
+                <h2>Beginner Courses</h2>
+                <div class="card-container">
+                    <?php foreach ($beginnerCourses as $course) { ?>
+                        <article>
+                            <img src="<?php echo $course["image"]; ?>" alt="<?php echo $course["alt"]; ?>">
+                            <h3><?php echo $course["title"]; ?></h3>
+                            <p><?php echo $course["description"]; ?></p>
+                            <p>Length: <?php echo $course["category"]["Length"]; ?></p>
+                        </article>
+                    <?php } ?>
+                </div>
+            </section>
 
-                <video controls width="100%">
-                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                    Your browser does not support video.
-                </video>
+            <section id="summary">
+                <h2>Course at a Glance</h2>
+                <ul>
+                    <?php foreach ($courseSummaries as $item) { ?>
+                        <li><?php echo $item; ?></li>
+                    <?php } ?>
+                </ul>
 
-                <audio controls>
-                    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
-                    Your browser does not support audio.
-                </audio>
+                <p>Total study time: <?php echo formatDuration($totalWeeks); ?></p>
             </section>
         </main>
 
-        <aside id="notice" class="sidebar">
+        <aside>
             <h2>Notice</h2>
-            <p>Submit Week 1 work on time.</p>
+            <p>Week 2 PHP workshop.</p>
         </aside>
     </div>
 
-    <footer class="site-footer">
+    <footer>
         <p>Student Learning Resource Platform</p>
-        <p>Week 1 Workshop</p>
-        <p class="footer-bottom">Simple HTML &amp; CSS Project</p>
+        <p>Week 2 Workshop</p>
+        <p class="footer-bottom">Simple PHP Project</p>
     </footer>
 
 </body>
