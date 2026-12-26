@@ -1,0 +1,237 @@
+:root {
+    --bg: #c7c3cc;
+    --ink: #2c2a19;
+    --muted: #6e6968;
+    --line: #5b564e;
+    --lavender: #b9b3ea;
+    --periwinkle: #bcc4de;
+    --taupe: #877f7d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 36px 64px;
+}
+
+/* Top bar matching the editorial header */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 26px;
+    border-bottom: 1.5px solid var(--line);
+}
+
+.brand {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.nav a {
+    color: var(--muted);
+}
+
+.nav a:hover {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* Hero layout */
+.hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 40px;
+    align-items: end;
+    padding: 44px 0 36px;
+}
+
+.art {
+    position: relative;
+    height: 300px;
+    max-width: 500px;
+}
+
+.art-bar {
+    height: 28px;
+    background: var(--ink);
+    margin-bottom: 34px;
+}
+
+.art-bars {
+    position: absolute;
+    left: 36px;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+}
+
+.art-bars span:nth-child(1) {
+    width: 12px;
+    height: 195px;
+    background: var(--ink);
+}
+
+.art-bars span:nth-child(2) {
+    width: 16px;
+    height: 142px;
+    background: var(--taupe);
+}
+
+.art-bars span:nth-child(3) {
+    width: 12px;
+    height: 90px;
+    background: var(--ink);
+}
+
+.art-arc {
+    position: absolute;
+    right: 28px;
+    bottom: 0;
+    width: 225px;
+    height: 190px;
+    background: var(--lavender);
+    border-top-left-radius: 225px;
+}
+
+.art-arc::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 122px;
+    height: 105px;
+    background: var(--periwinkle);
+    border-top-left-radius: 122px;
+}
+
+.art-dot {
+    position: absolute;
+    right: 92px;
+    top: 86px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.kicker {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+h1, h2 {
+    margin: 0 0 14px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+}
+
+h2 {
+    font-size: 1.9rem;
+}
+
+/* Auth & write cards */
+.panel {
+    max-width: 440px;
+    margin-top: 40px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+input {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.95rem;
+}
+
+button {
+    padding: 12px 16px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+button:hover {
+    background: transparent;
+    color: var(--ink);
+}
+
+.error {
+    color: #6b1d1d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+}
+
+.sublink {
+    margin-top: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .topbar, .hero {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+}
